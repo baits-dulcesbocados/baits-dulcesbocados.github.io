@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BAITS · Catálogo y pedidos</title>
+<meta property="og:title" content="BAITS · Catálogo y pedidos"><meta property="og:image" content="https://baits-dulcesbocados.github.io/thumb.jpg">
+<meta property="og:description" content="Mini bocados y shots dulces en Mar del Plata. Mirá el catálogo y hacé tu pedido por WhatsApp."><meta name="description" content="Mini bocados y shots dulces en Mar del Plata. Mirá el catálogo y hacé tu pedido por WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tierna, prolija, de pastelería chica: "la porción justa"
+   IDEA: la carta impresa de Baits + una bandeja que se va llenando
+   PICTURE: collage de sus fotos reales en óvalo con el sello BAITS encima
+   COLOUR and TYPE: lila #efe7f6, violeta #6b4a8f, crema #fffaf3; Cormorant (como sus placas) + Nunito Sans
+   LAYOUT: portada, pestañas por categoría, tarjetas con formato y cantidad, bandeja fija que arma el WhatsApp */
+:root{color-scheme:light dark;
+ --bg:light-dark(#fffaf3,#1c1524);--card:light-dark(#ffffff,#271e31);--lila:light-dark(#efe6f7,#2e2340);
+ --ink:light-dark(#2b2233,#f3ecf8);--soft:light-dark(#6d6176,#c4b6d0);--vio:light-dark(#6b4a8f,#c9a8ec);
+ --vio2:light-dark(#4f3470,#e2cdf7);--line:light-dark(#e6dcef,#3d3150);--wa:#1f9d55}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.serif{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;text-wrap:balance;margin:0}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--vio);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+
+/* portada */
+.hero{background:var(--lila);padding:clamp(24px,4vw,56px) 0 clamp(28px,4vw,56px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:center}
+.brand{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.brand svg{width:74px;height:74px;flex:none}
+.brand small{display:block;color:var(--soft);font-size:13px;letter-spacing:.02em}
+.hero h1{font-size:clamp(38px,5.4vw,58px);color:var(--vio2)}
+.hero h1 em{font-weight:500}
+.hero p{color:var(--soft);max-width:44ch;margin:14px 0 22px;font-size:17px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;border:0;font-weight:700;text-decoration:none}
+.btn.p{background:var(--vio);color:var(--bg)}
+.btn.g{background:transparent;color:var(--vio2);border:1.5px solid var(--vio)}
+.collage{position:relative;aspect-ratio:1.15;display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:1fr 1fr;gap:10px}
+.collage img{width:100%;height:100%;object-fit:cover;border-radius:22px;box-shadow:0 10px 30px -12px #4f347055}
+.collage img:first-child{grid-row:span 2;border-radius:180px 180px 22px 22px}
+.seal{position:absolute;left:52%;top:50%;translate:-50% -50%;width:clamp(78px,11vw,112px);height:auto;filter:drop-shadow(0 6px 14px #0003)}
+
+/* categorías */
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+.tabs button{flex:none;min-height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;font-size:15px}
+.tabs button[aria-pressed=true]{background:var(--vio);border-color:var(--vio);color:var(--bg)}
+section.cat{padding:34px 0 8px;scroll-margin-top:64px}
+.cat header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-bottom:16px}
+.cat h2{font-size:clamp(32px,4vw,42px);color:var(--vio2)}
+.cat header p{margin:0;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.card .ph{aspect-ratio:4/3;background:var(--lila);overflow:hidden}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:scale .5s}
+.card:hover .ph img{scale:1.04}
+.card .bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font-size:26px}
+.card .ds{margin:0;color:var(--soft);font-size:15px;flex:1}
+.fmts{display:flex;flex-wrap:wrap;gap:6px}
+.fmts button{min-height:36px;padding:0 11px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:13.5px;font-weight:600}
+.fmts button[aria-pressed=true]{border-color:var(--vio);background:var(--lila);color:var(--vio2)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px}
+.price{font-weight:800;font-size:19px;white-space:nowrap}
+.price small{font-weight:600;font-size:13px;color:var(--soft)}
+.add{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--vio);color:var(--bg);font-weight:700}
+.add.ok{background:var(--wa)}
+
+.info{background:var(--lila);margin-top:40px;padding:34px 0}
+.info .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
+.info h3{font-size:24px;color:var(--vio2);margin-bottom:4px}
+.info p{margin:0;color:var(--soft)}
+footer{padding:28px 0 120px;text-align:center;color:var(--soft);font-size:14px}
+footer .serif{font-size:24px;color:var(--vio2);font-style:italic}
+
+/* bandeja */
+.bar{position:fixed;left:50%;bottom:16px;translate:-50% 0;z-index:20;display:flex;align-items:center;gap:14px;padding:8px 8px 8px 20px;border-radius:999px;background:var(--vio2);color:var(--bg);box-shadow:0 12px 30px -8px #0006;border:0;font-weight:700;min-height:56px;transition:translate .3s}
+.bar[hidden]{display:flex;translate:-50% 140%}
+.bar .n{background:var(--bg);color:var(--vio2);border-radius:999px;padding:8px 16px;white-space:nowrap}
+.sheet{position:fixed;inset:0;z-index:30;display:none}
+.sheet.open{display:block}
+.sheet .bk{position:absolute;inset:0;background:#1b10268c}
+.panel{position:absolute;right:0;top:0;bottom:0;width:min(440px,100%);background:var(--bg);display:flex;flex-direction:column;box-shadow:-10px 0 40px #0004}
+.panel .hd{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--line)}
+.panel .hd h2{font-size:32px;color:var(--vio2)}
+.x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px}
+.panel .ct{overflow:auto;padding:8px 20px 20px;flex:1}
+.it{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.it img{width:56px;height:56px;border-radius:12px;object-fit:cover}
+.it b{display:block;line-height:1.25}
+.it span{font-size:13.5px;color:var(--soft)}
+.q{display:flex;align-items:center;gap:4px}
+.q button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:800}
+.q output{width:22px;text-align:center;font-weight:700}
+.q .del{border:0;background:transparent;font-size:16px;margin-left:2px}
+.clear{background:none;border:0;color:var(--vio);text-decoration:underline;font-weight:700;padding:4px 0 10px;min-height:36px}
+.empty{color:var(--soft);text-align:center;padding:40px 10px}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:20px;padding:14px 0 6px}
+.note{font-size:13px;color:var(--soft);margin:0 0 14px}
+form{display:grid;gap:12px}
+label[hidden]{display:none}
+.sheet.open~.bar,body:has(.sheet.open) .bar{display:none}
+label{display:grid;gap:4px;font-size:14px;font-weight:700}
+input,textarea,select{font:inherit;font-size:16px;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+textarea{min-height:76px;resize:vertical}
+.seg{display:flex;gap:6px}
+.seg label{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-weight:600;cursor:pointer}
+.seg input{width:auto}
+.seg label:has(input:checked){border-color:var(--vio);background:var(--lila);color:var(--vio2)}
+.send{min-height:52px;border-radius:999px;border:0;background:var(--wa);color:#fff;font-weight:800;font-size:17px;display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;margin-top:6px}
+.send[aria-disabled=true]{opacity:.45;pointer-events:none}
+.hint{font-size:13px;color:var(--soft);text-align:center;margin:6px 0 0}
+
+@media(max-width:760px){
+ .hero .wrap{grid-template-columns:minmax(0,1fr)}
+ .collage{aspect-ratio:1.3}
+ .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+ .card h3{font-size:21px}.card .ds{font-size:13.5px}.card .bd{padding:12px}
+ .row{flex-wrap:wrap}.add{width:100%}
+}
+@media(max-width:400px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="logo" viewBox="0 0 120 120">
+  <circle cx="60" cy="60" r="57" fill="#fffaf3" stroke="#3a2d44" stroke-width="2"/>
+  <circle cx="60" cy="60" r="48" fill="none" stroke="#3a2d44" stroke-width="1"/>
+  <text x="60" y="30" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="15" font-weight="700" letter-spacing="2" fill="#3a2d44">BAITS</text>
+  <path d="M60 41c-3-4-8-2-7 2 1 3 7 6 7 6s6-3 7-6c1-4-4-6-7-2z" fill="#9b6fc8"/>
+  <path d="M43 66h34l-4 22H47z" fill="#fff" stroke="#3a2d44" stroke-width="1.6"/>
+  <path d="M50 66l2 22M60 66v22M70 66l-2 22" stroke="#3a2d44" stroke-width="1"/>
+  <path d="M40 66c-4 0-5-7 0-8 0-6 7-8 10-5 2-6 8-7 10-4 2-4 10-3 10 3 4-2 10 1 8 6 5 1 4 8 0 8z" fill="#fff" stroke="#3a2d44" stroke-width="1.6"/>
+  <path d="M47 60c6 2 20 2 27-1M52 54c5 2 12 2 17 0" fill="none" stroke="#3a2d44" stroke-width="1"/>
+  <circle cx="26" cy="66" r="3.2" fill="#9b6fc8"/><circle cx="94" cy="66" r="3.2" fill="#9b6fc8"/>
+  <text x="60" y="104" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="8.5" font-weight="700" letter-spacing="1.6" fill="#3a2d44">MINI PASTELERÍA</text>
+ </symbol>
+ <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></symbol>
+</svg>
+
+<header class="hero">
+ <div class="wrap">
+  <div>
+   <div class="brand"><svg role="img" aria-label="BAITS mini pastelería"><use href="#logo"/></svg>
+    <div><b class="serif" style="font-size:24px">BAITS</b><small>Mini pastelería · Mar del Plata</small></div></div>
+   <h1>Dulces bocados, <em>la porción justa de lo que más te gusta.</em></h1>
+   <p>Mini Baits, shots, tortas y boxes para tu mesa dulce, tu evento o un gustito. Elegí, armá tu bandeja y mandanos el pedido por WhatsApp.</p>
+   <div class="cta">
+    <a class="btn p" href="#mini">Ver el catálogo</a>
+    <a class="btn g" href="https://www.instagram.com/baits.dulcesbocados/" target="_blank" rel="noopener">@baits.dulcesbocados</a>
+   </div>
+  </div>
+  <div class="collage" id="collage"></div>
+ </div>
+</header>
+
+<nav class="tabs" aria-label="Categorías"><div class="wrap" id="tabs"></div></nav>
+
+<main class="wrap" id="cats"></main>
+
+<section class="info">
+ <div class="wrap">
+  <div><h3>Cómo pedir</h3><p>Sumá productos a tu bandeja, completá tus datos y tocá enviar: se abre WhatsApp con el pedido escrito. Ahí te confirmamos disponibilidad y el total final.</p></div>
+  <div><h3>Mesas dulces y eventos</h3><p>Cumpleaños, comuniones, bautismos, empresas. Armamos la mesa con tus sabores preferidos: pedí presupuesto por WhatsApp.</p></div>
+  <div><h3>Reservá con anticipación</h3><p>Trabajamos por encargo. Escribinos con tiempo para asegurar tu fecha.</p></div>
+ </div>
+</section>
+
+<footer>
+ <div class="serif">BAITS dulces bocados</div>
+ <div>WhatsApp 223 589-8391 · @baits.dulcesbocados · Mar del Plata</div>
+</footer>
+
+<button class="bar" id="bar" hidden aria-label="Ver mi pedido"><span>Mi bandeja</span><span class="n" id="barN"></span></button>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT">
+ <div class="bk" data-close></div>
+ <div class="panel">
+  <div class="hd"><h2 id="shT">Tu pedido</h2><button class="x" data-close aria-label="Cerrar">×</button></div>
+  <div class="ct">
+   <div id="items"></div>
+   <div class="tot"><span>Total estimado</span><span id="total"></span></div>
+   <button type="button" class="clear" id="clear">Vaciar bandeja</button>
+   <p class="note">El total final se confirma por WhatsApp según sabores, fecha y entrega.</p>
+   <form id="f">
+    <label>Tu nombre<input id="nm" autocomplete="name" required></label>
+    <label>¿Para cuándo?<input id="dt" type="date"></label>
+    <div class="seg" role="radiogroup" aria-label="Entrega">
+     <label><input type="radio" name="ent" value="Retiro" checked> Retiro</label>
+     <label><input type="radio" name="ent" value="Envío"> Envío</label>
+    </div>
+    <label id="dirL" hidden>Dirección / barrio<input id="dir" autocomplete="street-address"></label>
+    <label>Comentarios<textarea id="cm" placeholder="Sabores de la bandeja surtida, evento, alergias, lo que quieras contarnos"></textarea></label>
+    <a class="send" id="send" target="_blank" rel="noopener" aria-disabled="true"><svg width="22" height="22"><use href="#wa"/></svg>Enviar pedido por WhatsApp</a>
+    <p class="hint" id="hint">Agregá al menos un producto y tu nombre.</p>
+   </form>
+  </div>
+ </div>
+</div>
+
+<script>
+{
+const WA='5492235898391';
+const P=f=>f+'.jpg';
+// Precios de referencia: editar acá
+const FM={
+ mini16:{t:'Mini · bandeja x16',s:'Mini x16',p:28000},
+ mini24:{t:'Mini · bandeja x24',s:'Mini x24',p:40000},
+ med12:{t:'Medianos · bandeja x12',s:'Medianos x12',p:30000},
+ mega:{t:'Mega Bait (8-10 porc.)',s:'Mega Bait',p:35000}
+};
+const CATS=[
+ {id:'mini',t:'Mini Baits',d:'Bocados de autor en bandejas de 16 o 24, o medianos en bandeja de 12.',items:[
+  {n:'Lemon pie',d:'Base masa sablée, crema de limón suave y merengue italiano.',f:['mini16','mini24','med12','mega'],img:'lemon'},
+  {n:'Key lime pie',d:'Base crocante, crema de lima y coulis de frutos rojos.',f:['mini16','mini24','med12','mega'],img:'keylime'},
+  {n:'Brownie',d:'Húmedo de chocolate, copo de dulce de leche y merengue italiano con toque de chocolate o frambuesa.',f:['mini16','mini24','med12','mega'],img:'brownie'},
+  {n:'Rogel',d:'Discos de hojaldre crocante, dulce de leche colonial y merengue italiano.',f:['mini16','mini24','med12','mega'],img:'rogel'},
+  {n:'Pavlova',d:'Merengue cocido, dulce de leche, crema (pastelera, de limón o chantilly) y frutos rojos.',f:['mini16','mini24','med12','mega'],img:'pavlova'},
+  {n:'Balcarce',d:'Pionono, dulce de leche, crema y merenguitos.',f:['mini16','mini24','med12'],img:'balcarce'},
+  {n:'Coco',d:'Sablée, dulce de leche y cubierta de coco crocante.',f:['mini16','mini24','med12'],img:'coco'},
+  {n:'Pasta frola',d:'Membrillo, batata o dulce de leche.',f:['mini16','mini24','med12'],img:'frola'},
+  {n:'Bombón',d:'Base sablée de vainilla o chocolate con dulce de leche.',f:['mini16','mini24','med12'],img:'bombon'},
+  {n:'Apple crumble',d:'Torta invertida de manzana.',f:['mini16','mini24','med12'],img:'apple'},
+  {n:'Bandeja surtida',d:'Combiná tus sabores favoritos en una misma bandeja. Contanos cuáles en los comentarios.',f:['mini16','mini24','med12'],img:'surtida'}
+ ]},
+ {id:'shots',t:'Shots BAITS',d:'Postres en vasito, ideales para eventos y juntadas.',items:[
+  {n:'Shots x6',d:'Elegí sabores: lemon pie, brownie, chocotorta, pavlova, postre Balcarce, vainilla y choco, cheesecake o tiramisú.',p:21000,u:'caja x6',img:'shots'},
+  {n:'Shots x12',d:'Mismo surtido de sabores, para compartir. Indicá cuáles en los comentarios.',p:40000,u:'caja x12',img:'shots2'}
+ ]},
+ {id:'tortas',t:'Tortas y especiales',d:'Tus Baits favoritos en formato torta.',items:[
+  {n:'Mini torta',d:'4 porciones. Brownie, rogel, lemon, key lime, cheesecake, coco, pavlova y más.',p:16000,u:'4 porc.',img:'minitorta'},
+  {n:'Torta mediana',d:'8 a 10 porciones, en el sabor que elijas.',p:35000,u:'8-10 porc.',img:'torta'},
+  {n:'Torta tendencia XL',d:'La Mega BAIT: rectangular, para mesas grandes.',p:55000,u:'desde',img:'xl'},
+  {n:'Letter, number o heart cake',d:'La armamos con tus Baits favoritos en forma de letra, número o corazón.',p:45000,u:'desde',img:'letter'}
+ ]},
+ {id:'boxes',t:'Boxes para regalar',d:'Listas para sorprender.',items:[
+  {n:'Box Mini Baits',d:'8 bocados surtidos a elección.',p:18000,u:'8 bocados',img:'box'},
+  {n:'Box Torta + Mini Baits',d:'Mini torta + 6 bocados.',p:22000,u:'torta + 6',img:'boxtorta'}
+ ]},
+ {id:'mas',t:'Alfajorcitos, muffins y pinchos',d:'Para completar la mesa.',items:[
+  {n:'Alfajorcitos',d:'Sablée, chocolate, maicena o nuez.',p:12000,u:'docena',img:'alfajor'},
+  {n:'Muffins o mini budines',d:'Vainilla, chocolate o marmolados, con dulce de leche, chips o frutos secos.',p:14000,u:'docena',img:'muffin'},
+  {n:'Pinchos',d:'Queso gouda y dulce casero de membrillo o batata.',p:15000,u:'bandeja x24',img:'pinchos'}
+ ]}
+];
+const IMG=window.BAITS_IMG||{};
+const src=k=>P(IMG[k]||k);
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'$'+n.toLocaleString('es-AR');
+const sel={};let cart=[];
+try{cart=JSON.parse(localStorage.getItem('baits_cart')||'[]')}catch(e){}
+
+$('#collage').innerHTML=['hero1','hero2','hero3'].map(k=>`<img src="${src(k)}" alt="">`).join('')+'<svg class="seal" viewBox="0 0 120 120" aria-hidden="true"><use href="#logo"/></svg>';
+$('#tabs').innerHTML=CATS.map((c,i)=>`<button data-go="${c.id}" aria-pressed="${i==0}">${c.t}</button>`).join('');
+$('#cats').innerHTML=CATS.map(c=>`<section class="cat" id="${c.id}"><header><h2>${c.t}</h2><p>${c.d}</p></header><div class="grid">${c.items.map((it,j)=>{
+ const key=c.id+j;
+ if(it.f){sel[key]=it.f[0];}
+ return `<article class="card"><div class="ph"><img loading="lazy" src="${src(it.img)}" alt="${esc(it.n)}"></div><div class="bd"><h3>${it.n}</h3><p class="ds">${it.d}</p>
+ ${it.f?`<div class="fmts" role="group" aria-label="Formato">${it.f.map((f,k)=>`<button data-k="${key}" data-f="${f}" aria-pressed="${k==0}" title="${FM[f].t}">${FM[f].s}</button>`).join('')}</div>`:''}
+ <div class="row"><span class="price" id="pr-${key}">${it.f?money(FM[it.f[0]].p):money(it.p)+` <small>${it.u}</small>`}</span><button class="add" data-add="${key}">Agregar</button></div></div></article>`}).join('')}</div></section>`).join('');
+
+const find=key=>{const c=CATS.find(c=>key.startsWith(c.id)&&!isNaN(key.slice(c.id.length)));return c.items[+key.slice(c.id.length)]};
+
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button,[data-close]');if(!b)return;
+ if(b.dataset.go){document.getElementById(b.dataset.go).scrollIntoView({behavior:'smooth'});}
+ else if(b.dataset.f){const k=b.dataset.k;sel[k]=b.dataset.f;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#pr-'+k).textContent=money(FM[b.dataset.f].p);}
+ else if(b.dataset.add){const k=b.dataset.add,it=find(k),f=sel[k];
+  const id=k+(f?':'+f:'');const ex=cart.find(x=>x.id===id);
+  if(ex)ex.q++;else cart.push({id,n:it.n,v:f?FM[f].t:it.u,p:f?FM[f].p:it.p,img:it.img,q:1});
+  b.textContent='¡Agregado!';b.classList.add('ok');setTimeout(()=>{b.textContent='Agregar';b.classList.remove('ok')},1100);save();}
+ else if(b.dataset.del!==undefined){cart.splice(+b.dataset.del,1);save();}
+ else if(b.id==='clear'){cart=[];save();}
+ else if(b.dataset.q){const x=cart[+b.dataset.i];x.q+=+b.dataset.q;if(x.q<1)cart.splice(+b.dataset.i,1);save();}
+ else if(b.id==='bar'){$('#sheet').classList.add('open');$('#nm').focus({preventScroll:true});}
+ else if(b.hasAttribute('data-close')){$('#sheet').classList.remove('open');}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#sheet').classList.remove('open')});
+
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)document.querySelectorAll('#tabs button').forEach(b=>{const on=b.dataset.go===en.target.id;b.setAttribute('aria-pressed',on);if(on)b.scrollIntoView({block:'nearest',inline:'nearest'})})}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('section.cat').forEach(s=>io.observe(s));
+
+function save(){try{localStorage.setItem('baits_cart',JSON.stringify(cart))}catch(e){}render();}
+function render(){
+ const n=cart.reduce((a,x)=>a+x.q,0),tot=cart.reduce((a,x)=>a+x.q*x.p,0);
+ $('#bar').hidden=!n;$('#barN').textContent=n+(n==1?' producto':' productos')+' · '+money(tot);
+ $('#items').innerHTML=n?cart.map((x,i)=>`<div class="it"><img src="${src(x.img)}" alt=""><div><b>${esc(x.n)}</b><span>${esc(x.v)} · ${money(x.p)}</span></div><div class="q"><button data-q="-1" data-i="${i}" aria-label="Quitar uno">−</button><output>${x.q}</output><button data-q="1" data-i="${i}" aria-label="Sumar uno">+</button><button class="del" data-del="${i}" aria-label="Eliminar" title="Eliminar">✕</button></div></div>`).join(''):'<p class="empty">Tu bandeja está vacía.</p>';
+ $('#total').textContent=money(tot);$('#clear').hidden=!n;msg();
+}
+function msg(){
+ const nm=$('#nm').value.trim(),ent=document.querySelector('input[name=ent]:checked').value;
+ $('#dirL').hidden=ent!=='Envío';
+ const ok=cart.length&&nm;
+ const d=$('#dt').value?$('#dt').value.split('-').reverse().join('/'):'a coordinar';
+ const lines=['¡Hola Baits! 💜 Quiero hacer este pedido:','',...cart.map(x=>`• ${x.q} × ${x.n} (${x.v}) — ${money(x.p*x.q)}`),'',`Total estimado: ${money(cart.reduce((a,x)=>a+x.q*x.p,0))}`,'',`Nombre: ${nm}`,`Fecha: ${d}`,`Entrega: ${ent}${ent==='Envío'&&$('#dir').value.trim()?' — '+$('#dir').value.trim():''}`];
+ if($('#cm').value.trim())lines.push('Comentarios: '+$('#cm').value.trim());
+ const a=$('#send');a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(lines.join('\n'));
+ a.setAttribute('aria-disabled',!ok);$('#hint').hidden=!!ok;
+}
+$('#f').addEventListener('input',msg);$('#f').addEventListener('submit',e=>e.preventDefault());
+render();
+}
+</script>
+</body>
+</html>
